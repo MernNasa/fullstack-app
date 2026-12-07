@@ -8,15 +8,15 @@ const CreatePost = () => {
     const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
     const navigate=useNavigate()
   const [formData, setFormData] = useState({
-    title: "Travel Memories",
-    location: "Goa, India",
+    title: "",
+    location: "",
     image:
-      "https://cdn.pixabay.com/photo/2019/05/10/15/48/goa-4193784_1280.jpg",
-    caption: ["#Goa", "#Beach", "#friends", "#Exploring"],
+      "",
+    caption: [],
   });
 
   const [captionInput, setCaptionInput] = useState(
-    "#Goa #Beach #friends #Exploring"
+    ""
   );
 
   const handleChange = (e) => {
@@ -186,7 +186,7 @@ const CreatePost = () => {
                   <img
                     src={formData.image}
                     alt="Post preview"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}

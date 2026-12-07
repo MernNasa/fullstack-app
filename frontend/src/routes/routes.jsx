@@ -7,6 +7,7 @@ import Protected_Route from "../protected-routes/Protected_Route"
 import DashBoardHome from "../components/dashboard/dashboardHome/DashBoardHome"
 import CreatePost from "../components/dashboard/createPost/CreatePost"
 import AuthRoute from "../authroute/AuthRoute"
+import EditPost from "../components/dashboard/editpost/EditPost"
 
  export const routes=createBrowserRouter([
     {
@@ -34,6 +35,10 @@ import AuthRoute from "../authroute/AuthRoute"
             {
                 path:"/dashboard/createpost",
                 element:<CreatePost/>
+            },
+            {
+                path:"/dashboard/updatepost/:id",
+                element:<EditPost/>
             }
         ]
     }

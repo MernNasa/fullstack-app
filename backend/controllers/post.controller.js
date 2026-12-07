@@ -88,4 +88,20 @@ const deletePost=async (req,res) => {
     }
 }
 
-module.exports={createpost,fetchAllPost,updatePost,deletePost}
+const getOnePost=async(req,res)=>{
+    try {
+        const userID=req.userID
+        const {id}=req.params
+        const currentUser=findByID(userID)
+        if(!currentUser) return res.status(400).json({message:"Invalid user"})
+        const currentPost=findByPostId(id)
+        if(!currentPost) return res.status(404).json({message:"Post not Found"})
+        if(currentUser.id !==currentPost.userID) return res.status(401).json({message:"you are not allowed to get this post"})
+        
+        res.status(200).json({message:"post sent successfully",post:currentPost})
+    } catch (error) {
+        res.status(500).json({message:"Internal server Error"})
+    }
+}
+
+module.exports={createpost,fetchAllPost,updatePost,deletePost,getOnePost}

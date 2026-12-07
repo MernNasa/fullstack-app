@@ -1,23 +1,41 @@
-import React from "react";
+
 import RightSidebar from "../RightSidebar";
 import Stories from "../Stories";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect ,useState} from "react";
 import axios from "axios";
 import PostCard from "../PostCard";
-
+import { toast } from "react-toastify";
 const DashBoardHome = () => {
   const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
   const [posts, setPosts] = useState([]);
   const fetchAllPost = async () => {
-    const { data } = await axios.get("http://localhost:8090/posts/allpost", {
+    try {
+      const { data } = await axios.get("http://localhost:8090/posts/allpost", {
       headers: { Authorization: `Bearer ${token}` },
     });
     setPosts(data.userPost.reverse());
+    } catch (error) {
+      toast.error("something went wrong",{position:"top-center"})
+    }
   };
   useEffect(() => {
     fetchAllPost();
   }, []);
+
+  const onDelete=async (id) => {
+     try {
+      const {data}= await axios.delete(`http://localhost:8090/posts/deletepost/${id}`,{
+        headers:{
+          Authorization:`Bearer ${token}`
+        }
+      })
+      toast.success(data.message,{position:"top-center"})
+      fetchAllPost()
+     } catch (error) {
+      toast.error("something went wrong",{position:"top-center"})
+     }
+  }
+
   return (
     <>
       {/* Main Content */}
@@ -50,7 +68,7 @@ const DashBoardHome = () => {
 
             {/* Posts */}
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
+              <PostCard key={post.id} post={post} onDelete={onDelete} />
             ))}
 
             <div className="text-center py-8">
