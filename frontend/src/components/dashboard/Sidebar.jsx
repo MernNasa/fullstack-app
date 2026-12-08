@@ -1,6 +1,7 @@
-import { Settings,Home,Search,Compass,MessageCircle,Heart ,PlusSquare,User} from 'lucide-react';
+import { Settings,Home,Search,Compass,MessageCircle,Heart ,PlusSquare,User, LogOut} from 'lucide-react';
 import React from 'react'
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const Sidebar = () => {
     const navItems = [
@@ -12,6 +13,12 @@ const Sidebar = () => {
     { icon: PlusSquare, label: "Create Post",link:"/dashboard/createpost" },
     { icon: User, label: "Profile",link:"/dashboard/profile" },
   ];
+  const navigate=useNavigate()
+  const handleLogout=()=>{
+      localStorage.removeItem("JWT_TOKEN")
+      toast.success("Logout successfully")
+      navigate("/")
+  }
   return (
     <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-64
       bg-white border-r border-slate-100 px-6 py-8 flex-col z-30">
@@ -42,6 +49,11 @@ const Sidebar = () => {
           text-slate-600 hover:bg-slate-50 rounded-xl w-full">
           <Settings size={21} />
           <span className="text-sm font-medium">Settings</span>
+        </button>
+        <button onClick={handleLogout} className="flex items-center gap-4 px-4 py-3.5
+          text-white bg-rose-400 rounded-xl w-full cursor-pointer">
+          <LogOut size={21} />
+          <span className="text-sm font-medium">Logout</span>
         </button>
       </div>
     </aside>
