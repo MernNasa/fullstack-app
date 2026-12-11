@@ -10,7 +10,7 @@ const DashBoardHome = () => {
   const [posts, setPosts] = useState([]);
   const fetchAllPost = async () => {
     try {
-      const { data } = await axios.get("http://localhost:8090/posts/allpost", {
+      const { data } = await axios.get("https://fullstack-app-3kh5.vercel.app/posts/allpost", {
       headers: { Authorization: `Bearer ${token}` },
     });
     setPosts(data.userPost.reverse());
@@ -24,7 +24,7 @@ const DashBoardHome = () => {
 
   const onDelete=async (id) => {
      try {
-      const {data}= await axios.delete(`http://localhost:8090/posts/deletepost/${id}`,{
+      const {data}= await axios.delete(`https://fullstack-app-3kh5.vercel.app/posts/deletepost/${id}`,{
         headers:{
           Authorization:`Bearer ${token}`
         }

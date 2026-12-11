@@ -17,7 +17,7 @@ const ProtectedRoute = ({ children }) => {
 
     const verifyToken = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:8090/v1/verify`, {
+        const { data } = await axios.get(`https://fullstack-app-3kh5.vercel.app/v1/verify`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

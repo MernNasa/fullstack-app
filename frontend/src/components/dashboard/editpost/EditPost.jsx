@@ -36,7 +36,7 @@ const EditPost = () => {
     console.log("Post Data:", postData);
 
     try {
-        const {data}= await axios.put(`http://localhost:8090/posts/updatepost/${id}`,postData,{headers:{Authorization:`Bearer ${token}`}})
+        const {data}= await axios.put(`https://fullstack-app-3kh5.vercel.app/posts/updatepost/${id}`,postData,{headers:{Authorization:`Bearer ${token}`}})
         toast.success(data.message,{position:"top-center"})
         navigate("/dashboard")
     } catch (error) {
@@ -46,7 +46,7 @@ const EditPost = () => {
   };
 
    const fetchCurrentPost=async () => {
-        const {data}=await axios.get(`http://localhost:8090/posts/onepost/${id}`,{
+        const {data}=await axios.get(`https://fullstack-app-3kh5.vercel.app/posts/onepost/${id}`,{
             headers:{
                 Authorization:`Bearer ${token}`
             }

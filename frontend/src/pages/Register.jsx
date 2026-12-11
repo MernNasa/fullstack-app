@@ -24,7 +24,7 @@ const Register = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:8090/v1/register",
+        "https://fullstack-app-3kh5.vercel.app/v1/register",
         formData,
       );
       setFormData({
