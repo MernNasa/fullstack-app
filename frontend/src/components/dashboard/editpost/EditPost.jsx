@@ -3,9 +3,9 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import axiosInstance from "../../../api/axiosinstance";
 
 const EditPost = () => {
-    const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
     const navigate=useNavigate()
     const {id}=useParams();
 
@@ -36,7 +36,7 @@ const EditPost = () => {
     console.log("Post Data:", postData);
 
     try {
-        const {data}= await axios.put(`https://fullstack-app-3kh5.vercel.app/posts/updatepost/${id}`,postData,{headers:{Authorization:`Bearer ${token}`}})
+        const {data}= await axiosInstance.put(`/posts/updatepost/${id}`,postData)
         toast.success(data.message,{position:"top-center"})
         navigate("/dashboard")
     } catch (error) {
@@ -46,11 +46,7 @@ const EditPost = () => {
   };
 
    const fetchCurrentPost=async () => {
-        const {data}=await axios.get(`https://fullstack-app-3kh5.vercel.app/posts/onepost/${id}`,{
-            headers:{
-                Authorization:`Bearer ${token}`
-            }
-        })
+        const {data}=await axiosInstance.get(`/posts/onepost/${id}`)
         setFormData({...data.post})
         console.log(data.post);
         setCaptionInput(data.post.caption.join(" "))

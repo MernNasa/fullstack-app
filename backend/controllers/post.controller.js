@@ -1,29 +1,31 @@
-const { findByID, insertData, findAllData, findByPostId, updatePostById, findByIdDelete } = require("../utils/utils");
-const crypto=require("crypto")
+const POST_MODEL = require("../models/post.model");
+const USER_MODEL = require("../models/user.model");
+
 const createpost=async (req,res) => {
     try {
-        const userID=req.userID;
+    const userId=req.userID;
     const {title,location,image,caption}=req.body
     if(!title || !location || !image || !caption) return res.status(422).json({message:"insufficient data"})
 
-    const currentUser=findByID(userID)
+    const currentUser=await USER_MODEL.findById(userId)
     if(!currentUser)return res.status(400).json({message:"Please Login again to create Post"})
     
     const newPost={
-        id:crypto.randomUUID(),
         title,
         location,
         image,
         caption,
-        userID,
+        userId,
         username:currentUser.username,
         user_profile:currentUser.profile_url
     }
-    let result=insertData("./db/post.json",newPost)
-    if(!result) return res.status(400).json({message:"Failed to create post"})
+    let result=await POST_MODEL.create(newPost)
+
+    await result.save()
     
     res.status(201).json({message:"post created Successfully",newPost})
     } catch (error) {
+        console.log(error);
         res.status(500).json({message:"Internal server Error"})
     }
     
@@ -31,10 +33,10 @@ const createpost=async (req,res) => {
 
 const fetchAllPost=async (req,res) => {
     try {
-        const userID=req.userID
-    const allposts=findAllData("./db/post.json")
-    const userPost=allposts.filter((post)=>post.userID===userID)
-    res.status(200).json({message:"All Post",userPost})
+    const userID=req.userID
+    const allposts=await POST_MODEL.find({userId:userID})
+    console.log(allposts);
+    res.status(200).json({message:"All Post",allposts})
     } catch (error) {
         res.status(500).json({message:"Internal server Error"})
     }

@@ -3,7 +3,8 @@ const JWT_SECRET = "nv854y854y0m5nhym8n0hyn0yh5ny08hyn";
 
 const authentication = (req, res, next) => {
   try {
-    const token = req.headers.authorization?.split(" ")[1];
+    // const token = req.headers.authorization?.split(" ")[1];
+    const token = req.cookies.token;
     if(!token) return res.status(404).json({message:"NO Token Provided"})
     JWT.verify(token, JWT_SECRET, (err, decoded) => {
       if (err) {

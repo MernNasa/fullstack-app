@@ -3,15 +3,14 @@ import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import axiosInstance from "../../../api/axiosinstance";
 
 const CreatePost = () => {
-    const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
     const navigate=useNavigate()
   const [formData, setFormData] = useState({
     title: "",
     location: "",
-    image:
-      "",
+    image:"",
     caption: [],
   });
 
@@ -41,7 +40,7 @@ const CreatePost = () => {
     console.log("Post Data:", postData);
 
     try {
-        const {data}= await axios.post("https://fullstack-app-3kh5.vercel.app/posts/createpost",postData,{headers:{Authorization:`Bearer ${token}`}})
+        const {data}= await axiosInstance.post("/posts/createpost",postData)
         toast.success(data.message,{position:"top-center"})
         navigate("/dashboard")
     } catch (error) {

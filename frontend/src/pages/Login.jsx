@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { toast } from "react-toastify";
+import axiosInstance from "../api/axiosinstance";
 
 const Login = () => {
     const [formData,setFormData]=useState({
@@ -20,15 +21,13 @@ const Login = () => {
     const handleForm=async(e)=>{
         e.preventDefault()
         try {
-            const {data}= await axios.post("https://fullstack-app-3kh5.vercel.app/v1/login",formData)
-
-            localStorage.setItem("JWT_TOKEN",JSON.stringify(data.token))
+            const {data}= await axiosInstance.post("/login",formData)
+            console.log(data);
             toast.success(data.message,{position:"top-center"})
-
             navigate("/dashboard")
         } catch (error) {
-            console.log(error.response.data.message);
-            toast.error(error.response.data.message,{position:"top-center"})
+            console.log(error);
+            // toast.error(error.response.message,{position:"top-center"})
         }
     }
     

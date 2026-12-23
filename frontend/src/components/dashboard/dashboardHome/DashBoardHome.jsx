@@ -5,15 +5,14 @@ import { useEffect ,useState} from "react";
 import axios from "axios";
 import PostCard from "../PostCard";
 import { toast } from "react-toastify";
+import axiosInstance from "../../../api/axiosinstance";
 const DashBoardHome = () => {
   const token = JSON.parse(localStorage.getItem("JWT_TOKEN"));
   const [posts, setPosts] = useState([]);
   const fetchAllPost = async () => {
     try {
-      const { data } = await axios.get("https://fullstack-app-3kh5.vercel.app/posts/allpost", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    setPosts(data.userPost.reverse());
+      const { data } = await axiosInstance.get("/posts/allpost");
+    setPosts(data.allposts.reverse());
     } catch (error) {
       toast.error("something went wrong",{position:"top-center"})
     }
@@ -24,11 +23,7 @@ const DashBoardHome = () => {
 
   const onDelete=async (id) => {
      try {
-      const {data}= await axios.delete(`https://fullstack-app-3kh5.vercel.app/posts/deletepost/${id}`,{
-        headers:{
-          Authorization:`Bearer ${token}`
-        }
-      })
+      const {data}= await axiosInstance.delete(`/posts/deletepost/${id}`)
       toast.success(data.message,{position:"top-center"})
       fetchAllPost()
      } catch (error) {
